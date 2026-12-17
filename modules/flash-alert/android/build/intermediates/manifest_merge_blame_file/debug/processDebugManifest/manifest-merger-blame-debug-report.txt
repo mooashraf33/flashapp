@@ -21,41 +21,62 @@
 11    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 11-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:8:5-77
 11-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:8:22-74
-12    <uses-permission android:name="android.permission.WAKE_LOCK" />
-12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:5-68
-12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:22-65
-13
-14    <application>
-14-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:11:5-28:19
-15        <service
-15-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:12:9-19:19
-16            android:name="expo.modules.flashalert.NotificationListener"
-16-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:13:13-49
-17            android:exported="true"
-17-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:14:13-36
-18            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
-18-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:15:13-87
-19            <intent-filter>
-19-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:16:13-18:29
-20                <action android:name="android.service.notification.NotificationListenerService" />
-20-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:17:17-99
-20-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:17:25-96
-21            </intent-filter>
-22        </service>
-23
-24        <receiver
-24-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:21:9-27:20
-25            android:name="expo.modules.flashalert.CallReceiver"
-25-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:22:13-41
-26            android:exported="true" >
-26-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:23:13-36
-27            <intent-filter>
-27-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:24:13-26:29
-28                <action android:name="android.intent.action.PHONE_STATE" />
-28-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:25:17-76
-28-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:25:25-73
-29            </intent-filter>
-30        </receiver>
-31    </application>
-32
-33</manifest>
+12    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:5-89
+12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:22-86
+13    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+13-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:10:5-77
+13-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:10:22-74
+14    <uses-permission android:name="android.permission.WAKE_LOCK" />
+14-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:11:5-68
+14-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:11:22-65
+15
+16    <application>
+16-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:13:5-39:19
+17        <service
+17-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:14:9-21:19
+18            android:name="expo.modules.flashalert.NotificationListener"
+18-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:15:13-49
+19            android:exported="true"
+19-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:16:13-36
+20            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+20-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:17:13-87
+21            <intent-filter>
+21-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:18:13-20:29
+22                <action android:name="android.service.notification.NotificationListenerService" />
+22-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:19:17-99
+22-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:19:25-96
+23            </intent-filter>
+24        </service>
+25        <service
+25-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:23:9-30:19
+26            android:name="expo.modules.flashalert.CallFlashService"
+26-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:24:13-45
+27            android:exported="false"
+27-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:25:13-37
+28            android:foregroundServiceType="specialUse" >
+28-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:26:13-55
+29            <property
+29-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:27:13-29:67
+30                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+30-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:28:17-76
+31                android:value="Flash LED during incoming calls" />
+31-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:29:17-64
+32        </service>
+33
+34        <receiver
+34-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:32:9-38:20
+35            android:name="expo.modules.flashalert.CallReceiver"
+35-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:33:13-41
+36            android:exported="true" >
+36-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:34:13-36
+37            <intent-filter>
+37-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:35:13-37:29
+38                <action android:name="android.intent.action.PHONE_STATE" />
+38-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:36:17-76
+38-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:36:25-73
+39            </intent-filter>
+40        </receiver>
+41    </application>
+42
+43</manifest>

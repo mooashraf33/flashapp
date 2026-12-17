@@ -23,7 +23,7 @@ class CallReceiver : BroadcastReceiver() {
                 }
                 TelephonyManager.EXTRA_STATE_IDLE, TelephonyManager.EXTRA_STATE_OFFHOOK -> {
                     Log.d("CallReceiver", "Call ended or answered. Stopping flash.")
-                    FlashService.stopCallFlashing()
+                    FlashService.stopCallFlashing(context)
                 }
             }
         }

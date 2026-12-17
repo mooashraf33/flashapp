@@ -24,7 +24,7 @@ repositories {
 
 android {
     namespace 'expo.modules.flashalert'
-    compileSdkVersion 33
+    compileSdkVersion 34
 
     defaultConfig {
         minSdkVersion 24
