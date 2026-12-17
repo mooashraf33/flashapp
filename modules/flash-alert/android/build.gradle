@@ -24,11 +24,11 @@ repositories {
 
 android {
     namespace 'expo.modules.flashalert'
-    compileSdkVersion 34
+    compileSdkVersion 37
 
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 33
+        targetSdkVersion 36
         versionCode 1
         versionName "1.0.0"
     }

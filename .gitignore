@@ -1,1 +1,15 @@
 node_modules
+.expo
+.kotlin
+.gradle
+.cxx
+build/
+android/build
+android/app/build
+android/.gradle
+android/.kotlin
+modules/flash-alert/android/build
+modules/flash-alert/android/.gradle
+modules/flash-alert/android/.cxx
+*.apk
+*.aab
