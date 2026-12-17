@@ -1,0 +1,8 @@
+{
+  "name": "flash-alert",
+  "version": "1.0.0",
+  "description": "Lightning flash alert module for incoming calls and notifications",
+  "main": "index.ts",
+  "types": "index.ts",
+  "dependencies": {}
+}

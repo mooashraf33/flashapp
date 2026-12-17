@@ -1,0 +1,61 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.flashalert" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.CAMERA" />
+7-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:4:5-65
+7-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:4:22-62
+8    <uses-permission android:name="android.permission.FLASHLIGHT" />
+8-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:5:5-69
+8-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:5:22-66
+9    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+9-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:6:5-75
+9-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:6:22-72
+10    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+10-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:7:5-72
+10-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:7:22-69
+11    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+11-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:8:5-77
+11-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:8:22-74
+12    <uses-permission android:name="android.permission.WAKE_LOCK" />
+12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:5-68
+12-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:9:22-65
+13
+14    <application>
+14-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:11:5-28:19
+15        <service
+15-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:12:9-19:19
+16            android:name="expo.modules.flashalert.NotificationListener"
+16-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:13:13-49
+17            android:exported="true"
+17-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:14:13-36
+18            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+18-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:15:13-87
+19            <intent-filter>
+19-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:16:13-18:29
+20                <action android:name="android.service.notification.NotificationListenerService" />
+20-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:17:17-99
+20-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:17:25-96
+21            </intent-filter>
+22        </service>
+23
+24        <receiver
+24-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:21:9-27:20
+25            android:name="expo.modules.flashalert.CallReceiver"
+25-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:22:13-41
+26            android:exported="true" >
+26-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:23:13-36
+27            <intent-filter>
+27-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:24:13-26:29
+28                <action android:name="android.intent.action.PHONE_STATE" />
+28-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:25:17-76
+28-->C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\AndroidManifest.xml:25:25-73
+29            </intent-filter>
+30        </receiver>
+31    </application>
+32
+33</manifest>

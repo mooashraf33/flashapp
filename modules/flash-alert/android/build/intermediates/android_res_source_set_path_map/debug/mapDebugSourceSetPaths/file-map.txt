@@ -1,0 +1,9 @@
+expo.modules.flashalert.flash-alert-pngs-0 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\generated\res\pngs\debug
+expo.modules.flashalert.flash-alert-updated_navigation_xml-1 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\generated\updated_navigation_xml\debug
+expo.modules.flashalert.flash-alert-mergeDebugResources-2 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+expo.modules.flashalert.flash-alert-mergeDebugResources-3 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+expo.modules.flashalert.flash-alert-debug-4 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\intermediates\merged_res\debug\mergeDebugResources
+expo.modules.flashalert.flash-alert-debug-5 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\build\intermediates\packaged_res\debug\packageDebugResources
+expo.modules.flashalert.flash-alert-debug-6 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\debug\res
+expo.modules.flashalert.flash-alert-main-7 C:\Users\dell\Desktop\flashapp\modules\flash-alert\android\src\main\res
+gradleHome-0 C:\Users\dell\.gradle
