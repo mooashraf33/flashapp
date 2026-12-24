@@ -37,7 +37,10 @@ class FlashAlertModule : Module() {
                 "camera" to false,
                 "phoneState" to false,
                 "notificationListener" to false,
-                "batteryOptimization" to false
+                "batteryOptimization" to false,
+                "service_enabled" to false,
+                "calls_enabled" to false,
+                "notifs_enabled" to false
             )
 
             val camera = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -49,15 +52,31 @@ class FlashAlertModule : Module() {
             val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
             val batteryOpt = powerManager?.isIgnoringBatteryOptimizations(context.packageName) ?: false
 
+            val prefs = context.getSharedPreferences("FlashPrefs", Context.MODE_PRIVATE)
+            val serviceEnabled = prefs.getBoolean("service_enabled", true)
+            val callsEnabled = prefs.getBoolean("calls_enabled", true)
+            val notifsEnabled = prefs.getBoolean("notifs_enabled", true)
+
             return@Function mapOf(
                 "camera" to camera,
                 "phoneState" to phoneState,
                 "notificationListener" to notifListener,
-                "batteryOptimization" to batteryOpt
+                "batteryOptimization" to batteryOpt,
+                "service_enabled" to serviceEnabled,
+                "calls_enabled" to callsEnabled,
+                "notifs_enabled" to notifsEnabled
             )
         }
 
         Function("requestNotificationAccess") {
+            val context = appContext.reactContext ?: return@Function Unit
+            val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        }
+
+        Function("requestNotificationListenerAccess") {
             val context = appContext.reactContext ?: return@Function Unit
             val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

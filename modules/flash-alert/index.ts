@@ -18,6 +18,10 @@ export function requestNotificationAccess() {
   return FlashAlertModule.requestNotificationAccess();
 }
 
+export function requestNotificationListenerAccess() {
+  return FlashAlertModule.requestNotificationListenerAccess();
+}
+
 export function requestPhoneStatePermission() {
   return FlashAlertModule.requestPhoneStatePermission();
 }

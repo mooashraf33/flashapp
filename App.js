@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
     StyleSheet,
     Text,
@@ -11,6 +11,7 @@ import {
     Platform,
     Alert,
     Linking,
+    AppState,
 } from 'react-native';
 import {
     testFlash,
@@ -20,6 +21,7 @@ import {
     requestPhoneStatePermission,
     requestCameraPermission,
     requestIgnoreBatteryOptimizations,
+    requestNotificationListenerAccess,
 } from './modules/flash-alert';
 
 export default function App() {
@@ -35,26 +37,88 @@ export default function App() {
         batteryOptimization: false,
     });
     const [loading, setLoading] = useState(false);
+    const appStateRef = useRef(AppState.currentState);
 
     useEffect(() => {
         loadPermissions();
+        // Listen for app state changes to re-check permissions when app returns to foreground
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
+            // Only re-check when app goes from background to foreground
+            if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
+                loadPermissions();
+                // Check if we need to restart the flash service
+                checkAndRestartFlashService();
+            }
+            appStateRef.current = nextAppState;
+        });
+        return () => subscription.remove();
     }, []);
 
     const loadPermissions = async () => {
         try {
             const perms = await checkPermissions();
+            const hasUpdated = {
+                camera: perms.camera !== permissions.camera,
+                phoneState: perms.phoneState !== permissions.phoneState,
+                notificationListener: perms.notificationListener !== permissions.notificationListener,
+                batteryOptimization: perms.batteryOptimization !== permissions.batteryOptimization,
+            };
             setPermissions({
                 camera: perms.camera || false,
                 phoneState: perms.phoneState || false,
                 notificationListener: perms.notificationListener || false,
                 batteryOptimization: perms.batteryOptimization || false,
             });
+            // If critical permissions were revoked, request them (pass fresh data to avoid stale state)
+            if (hasUpdated.notificationListener || hasUpdated.batteryOptimization) {
+                requestMissingPermissions(perms);
+            }
+            // If notification listener is not enabled, show a clear message
+            if (!perms.notificationListener) {
+                Alert.alert(
+                    'Notification Access Required',
+                    'To receive message/notification flashes, you must manually enable "Lightning Flash Alert" in:\n\nSettings → Notifications → Notification access'
+                );
+            }
         } catch (e) {
             console.error('Failed to load permissions', e);
         }
     };
 
-    const handleToggle = (key: string, value: boolean) => {
+    const requestMissingPermissions = async (perms) => {
+        // Request notification listener access if not granted
+        if (!perms.notificationListener) {
+            await requestNotificationListenerAccess();
+        }
+
+        // Request battery optimization exemption if not exempted
+        if (!perms.batteryOptimization) {
+            await requestIgnoreBatteryOptimizations();
+        }
+    };
+
+    const checkAndRestartFlashService = async () => {
+        // Check if the flash service needs to be restarted
+        const perms = await checkPermissions();
+        const serviceEnabled = perms.service_enabled ?? true;
+        const callsEnabled = perms.calls_enabled ?? true;
+
+        // If service was disabled or permissions changed, re-enable
+        if (!serviceEnabled || !callsEnabled) {
+            setSettings({
+                enabled: true,
+                callsEnabled: true,
+                notifsEnabled: true,
+            });
+            setSettingsState({
+                enabled: true,
+                callsEnabled: true,
+                notifsEnabled: true,
+            });
+        }
+    };
+
+    const handleToggle = (key, value) => {
         setSettingsState((prev) => ({ ...prev, [key]: value }));
         setSettings(
             settings.enabled,
@@ -63,7 +127,7 @@ export default function App() {
         );
     };
 
-    const handleMasterToggle = (value: boolean) => {
+    const handleMasterToggle = (value) => {
         setSettingsState((prev) => ({ ...prev, enabled: value }));
         setSettings(value, settings.callsEnabled, settings.notifsEnabled);
     };
